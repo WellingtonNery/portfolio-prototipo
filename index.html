@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellington Nery · WN-DECK</title>
+<meta name="description" content="Wellington Nery: estudante de Engenharia de Software, vindo da poesia, rumo à arquitetura de software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ===================== CAMADAS VISUAIS ===================== -->
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="tracking" aria-hidden="true"></div>
+
+<!-- ===================== BOOT ===================== -->
+<div id="boot" role="dialog" aria-label="Intro">
+  <pre id="boot-text"></pre>
+  <div class="row">
+    <button class="play" id="boot-play" disabled data-i18n="boot_play">▶ PLAY</button>
+    <button class="skip" id="boot-skip" data-i18n="boot_skip">pular</button>
+  </div>
+</div>
+
+<!-- ===================== BARRA DO DECK ===================== -->
+<header class="deckbar">
+  <a class="brand" href="#intro">WN<span>://</span>deck</a>
+  <nav aria-label="Seções">
+    <ul class="tracks">
+      <li><a href="#intro"><b>01</b><span data-i18n="nav1">intro</span></a></li>
+      <li><a href="#fita"><b>02</b><span data-i18n="nav3">fita</span></a></li>
+      <li><a href="#alma"><b>03</b><span data-i18n="nav2">alma</span></a></li>
+      <li><a href="#ladob"><b>04</b><span data-i18n="nav4">lado B</span></a></li>
+      <li><a href="#contato"><b>05</b><span data-i18n="nav5">contato</span></a></li>
+    </ul>
+  </nav>
+  <div class="rec" aria-hidden="true"><i></i>REC <span id="timecode">00:00:00</span></div>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button data-lang="pt" aria-pressed="true">PT</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== 01 INTRO ===================== -->
+  <section id="intro">
+    <div>
+      <div class="tag"><span data-i18n="hero_tag">Estudante de Engenharia de Software</span><span class="sep"></span><span class="uni">PUCPR</span></div>
+      <h1 class="glitch" data-text="Wellington Nery">Wellington Nery</h1>
+      <div class="rail" aria-hidden="true"><i></i><span></span><i></i></div>
+      <p class="prompt"><b>&gt;</b> <span data-i18n="hero_line">construo estruturas que resistem, no código e fora dele</span><span class="caret">_</span></p>
+      <p class="hero-sub" data-i18n-html="hero_sub"></p>
+      <div class="ctas">
+        <a class="btn solid" href="#fita" data-i18n="cta1">▶ dar play na fita</a>
+        <a class="btn" href="#contato" data-i18n="cta2">abrir transmissão</a>
+      </div>
+      <p class="loc"><b>$</b> <span data-i18n="hero_loc">Curitiba, Brasil · disponível para remoto</span></p>
+    </div>
+
+    <aside class="deck reveal" aria-label="Painel do deck">
+      <div class="win-top"><i></i><i></i><i></i>wn-deck.sys</div>
+      <div class="deck-screen">
+        <dl>
+          <dt data-i18n="d1k">STATUS</dt><dd data-i18n="d1v">fita inserida</dd>
+          <dt data-i18n="d2k">LADO</dt><dd data-i18n="d2v">A · 90 MIN</dd>
+          <dt data-i18n="d3k">FAIXA</dt><dd id="deck-track">--</dd>
+          <dt data-i18n="d4k">MODO</dt><dd data-i18n="d4v">nada convencional</dd>
+        </dl>
+        <div class="vu" id="vu" aria-hidden="true"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ===================== 02 A FITA ===================== -->
+  <section id="fita" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2 data-i18n="fita_title">a fita</h2></div>
+    <p class="lead" data-i18n="fita_lead"></p>
+
+    <div class="player">
+      <div>
+        <div id="cassette-wrap">
+          <svg class="cassette" id="cassette" viewBox="0 0 400 256" role="img" aria-label="Fita cassete">
+            <rect x="2" y="2" width="396" height="252" rx="14" fill="#16110F" stroke="#33302C" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4" fill="#33302C"/><circle cx="384" cy="16" r="4" fill="#33302C"/>
+            <circle cx="16" cy="240" r="4" fill="#33302C"/><circle cx="384" cy="240" r="4" fill="#33302C"/>
+            <!-- etiqueta -->
+            <rect x="26" y="22" width="348" height="150" rx="6" fill="#EDE9E3"/>
+            <rect x="26" y="22" width="348" height="28" rx="6" fill="#B3283D"/>
+            <rect x="26" y="40" width="348" height="10" fill="#B3283D"/>
+            <text x="40" y="43" font-family="VT323, monospace" font-size="22" fill="#EDE9E3">WN · LADO A</text>
+            <text x="360" y="43" text-anchor="end" font-family="VT323, monospace" font-size="22" fill="#EDE9E3">90</text>
+            <text id="cassette-label" x="40" y="76" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="26" fill="#0A0908">Pausa</text>
+            <line x1="40" y1="84" x2="360" y2="84" stroke="#0A0908" stroke-opacity=".25"/>
+            <!-- janela da fita -->
+            <rect x="92" y="96" width="216" height="64" rx="32" fill="#0A0908" stroke="#33302C"/>
+            <circle id="pack-l" cx="140" cy="128" r="28" fill="#2A1C18"/>
+            <circle id="pack-r" cx="260" cy="128" r="18" fill="#2A1C18"/>
+            <g class="reel"><circle cx="140" cy="128" r="15" fill="#D9D4CC"/><circle cx="140" cy="128" r="10" fill="none" stroke="#0A0908" stroke-width="6" stroke-dasharray="4 3.85"/><circle cx="140" cy="128" r="3" fill="#0A0908"/></g>
+            <g class="reel"><circle cx="260" cy="128" r="15" fill="#D9D4CC"/><circle cx="260" cy="128" r="10" fill="none" stroke="#0A0908" stroke-width="6" stroke-dasharray="4 3.85"/><circle cx="260" cy="128" r="3" fill="#0A0908"/></g>
+            <!-- base -->
+            <path d="M70 254 L94 196 H306 L330 254" fill="#0F0C0C" stroke="#33302C" stroke-width="2"/>
+            <circle cx="130" cy="232" r="6" fill="#0A0908"/><circle cx="270" cy="232" r="6" fill="#0A0908"/>
+            <rect x="186" y="222" width="28" height="12" fill="#0A0908"/>
+          </svg>
+        </div>
+        <div class="controls">
+          <button id="prev" aria-label="Faixa anterior">⏮</button>
+          <button id="toggle" class="main" aria-label="Play ou pause">▶</button>
+          <button id="next" aria-label="Próxima faixa">⏭</button>
+        </div>
+        <ol class="tracklist" id="tracklist"></ol>
+      </div>
+
+      <article class="now" id="now" aria-live="polite"></article>
+    </div>
+
+    <div class="extra">
+      <div>
+        <h3 data-i18n="bonus_title"></h3>
+        <ul class="bonus" id="bonus"></ul>
+      </div>
+      <div>
+        <h3 data-i18n="rack_title"></h3>
+        <div class="rack" id="rack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 ALMA.JS ===================== -->
+  <section id="alma" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2 data-i18n="alma_title">alma.js</h2></div>
+    <p class="lead" data-i18n="alma_lead"></p>
+
+    <div class="alma">
+      <div class="code">
+        <div class="win-top"><i></i><i></i><i></i><span data-i18n="alma_title">alma.js</span></div>
+        <pre data-i18n-html="code"></pre>
+      </div>
+
+      <div class="channels">
+        <div class="ch-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-ch="0" data-i18n="ch1"></button>
+          <button role="tab" aria-selected="false" data-ch="1" data-i18n="ch2"></button>
+          <button role="tab" aria-selected="false" data-ch="2" data-i18n="ch3"></button>
+        </div>
+        <div class="ch-body" id="ch-body" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="facts">
+        <div><b>2º</b><span data-i18n="f1"></span></div>
+        <div><b>~2</b><span data-i18n="f2"></span></div>
+        <div><b>PT/EN</b><span data-i18n="f3"></span></div>
+        <div><b>CWB</b><span data-i18n="f4"></span></div>
+      </div>
+
+      <div class="route">
+        <h3 data-i18n="route_title"></h3>
+        <ol>
+          <li><span class="when" data-i18n="r1w"></span><b class="what" data-i18n="r1t"></b><p data-i18n="r1d"></p></li>
+          <li><span class="when" data-i18n="r2w"></span><b class="what" data-i18n="r2t"></b><p data-i18n="r2d"></p></li>
+          <li class="r-now"><span class="when" data-i18n="r3w"></span><b class="what" data-i18n="r3t"></b><p data-i18n="r3d"></p></li>
+          <li class="r-next"><span class="when" data-i18n="r4w"></span><b class="what" data-i18n="r4t"></b><p data-i18n="r4d"></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 LADO B ===================== -->
+  <section id="ladob" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2 data-i18n="ladob_title">lado B</h2></div>
+    <p class="lead" data-i18n="ladob_lead"></p>
+
+    <div class="shelf-wrap">
+      <div class="shelf" id="shelf"></div>
+      <article class="note" id="note" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- ===================== 05 TRANSMISSÃO ===================== -->
+  <section id="contato" class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2 data-i18n="contato_title">transmissão</h2></div>
+    <p class="lead" data-i18n="contato_lead"></p>
+
+    <div class="contact">
+      <div class="term">
+        <div class="win-top"><i></i><i></i><i></i>wn@deck: ~</div>
+        <div class="term-out" id="term-out"></div>
+        <form id="term-form" autocomplete="off">
+          <label for="term-in">$</label>
+          <input id="term-in" spellcheck="false" aria-label="Terminal" placeholder="help">
+        </form>
+      </div>
+      <div class="direct">
+        <a href="mailto:welli.nery12@gmail.com">welli.nery12@gmail.com <span>e-mail</span></a>
+        <a href="https://www.linkedin.com/in/wellington-nery-costa/">LinkedIn <span>/in/wellington-nery-costa</span></a>
+        <a href="https://github.com/WellingtonNery">GitHub <span>/WellingtonNery</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="footer">feito à mão em Curitiba · fim do lado A</span>
+  <button id="rewind" data-i18n="rewind">⏮ rebobinar</button>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
